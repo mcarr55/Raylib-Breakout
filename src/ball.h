@@ -2,7 +2,7 @@
 #define BALL_H
 
 #include "raylib.h"
-#include "constants.h"
+
 
 struct Player;
 struct Block;

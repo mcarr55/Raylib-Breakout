@@ -1,11 +1,11 @@
 #ifndef GAMEPLAYSCREEN_H
 #define GAMEPLAYSCREEN_H
 
-#include "gamestate.h"
+#include "../gamestate.h"
 
-#include "player.h"
-#include "ball.h"
-#include "block.h"
+#include "../player.h"
+#include "../ball.h"
+#include "../block.h"
 
 struct GamePlayScreen : GameState{
 

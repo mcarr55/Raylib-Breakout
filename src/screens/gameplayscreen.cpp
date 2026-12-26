@@ -2,16 +2,16 @@
 #include "raylib.h"
 
 
-#include "game.h"
+#include "../game.h"
 
 
-#include "player.h"
+#include "../player.h"
 
-#include "ball.h"
+#include "../ball.h"
 
-#include "block.h"
+#include "../block.h"
 
-#include "constants.h"
+#include "../constants.h"
 
 #include <iostream>
 

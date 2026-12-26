@@ -2,6 +2,7 @@
 #define CONSTANTS_H
 
 namespace Constants {
+    
     constexpr float playerHorSpeed{ 350.0f };
     constexpr int blockWidth{80};
     constexpr int blockHeight{20};

@@ -1,7 +1,7 @@
 #ifndef ENDINGSCREEN_H
 #define ENDINGSCREEN_H
 
-#include "gamestate.h"
+#include "../gamestate.h"
 
 
 struct EndingScreen : GameState{

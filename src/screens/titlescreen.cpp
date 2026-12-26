@@ -2,7 +2,7 @@
 #include "raylib.h"
 
 
-#include "game.h"
+#include "../game.h"
 struct Game;
 
 #include "gameplayscreen.h"

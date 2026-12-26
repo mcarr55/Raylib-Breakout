@@ -22,7 +22,7 @@ void Player::updatePlayer(float deltaTime){
         position.x += speed * deltaTime;
     }
 
-    //prevent them from corossing sreeen border
+    //prevent them from crossing screen border
     if (position.x - 52.5f < 0.0f) {
 
         position.x = 52.5f; 

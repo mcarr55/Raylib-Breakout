@@ -24,14 +24,14 @@ endif()
 # Our Project
 
 add_executable(${PROJECT_NAME} 
-  main.cpp
-  player.cpp
-  ball.cpp
-  titlescreen.cpp
-  gamestate.cpp
-  game.cpp
-  gameplayscreen.cpp
-  endingscreen.cpp
+  src/main.cpp
+  src/player.cpp
+  src/ball.cpp
+  src/gamestate.cpp
+  src/game.cpp
+  src/screens/titlescreen.cpp
+  src/screens/gameplayscreen.cpp
+  src/screens/endingscreen.cpp
 )
 
 #set(raylib_VERBOSE 1)

@@ -2,13 +2,11 @@
 #include "block.h"
 #include "player.h"
 #include "constants.h"
-#include "gameInfo.h"
 
 #include "raylib.h"
 
 
-#include "gameplayscreen.h"
-#include "gamestate.h"
+#include "./screens/gameplayscreen.h"
 
 #include <cmath>
 

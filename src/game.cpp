@@ -5,7 +5,7 @@
 struct GameState;
 
 
-#include "titlescreen.h"
+#include "./screens/titlescreen.h"
 struct TitleScreen;
 
 #include <stdio.h>
