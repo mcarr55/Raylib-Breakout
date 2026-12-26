@@ -2,23 +2,37 @@
 #define BALL_H
 
 #include "raylib.h"
-#include "constants.h"
+
 
 struct Player;
 struct Block;
 struct GameInfo;
 enum ScreenState : int;
 
+struct GamePlayScreen;
 
-typedef struct Ball{
+
+struct Ball{
+
     Vector2 position;
-    int blocking;
-    Color color;
-    float x_speed;
-    float y_speed;
-    float radius;
-} Ball;
 
-void updateBall(GameInfo* GameInfo, Ball* ball, float deltaTime, Block* blocks, Player* player);
+    int blocking;
+
+    Color color;
+
+    float x_speed;
+
+    float y_speed;
+
+    float radius;
+
+    void updateBall(GamePlayScreen* gamePlayScreen, float deltaTime, Block* blocks, Player* player);
+
+
+    Ball();
+
+};
+
+
 
 #endif // BALL_H
