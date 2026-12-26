@@ -22,16 +22,11 @@ Game::~Game(){
     if (currentState != nullptr){
 
         delete currentState;
+
         currentState = nullptr;
 
     }
 
-}
-
-
-void Game::startGame(){
-
-    runGame();
 }
 
 void Game::runGame(){
@@ -54,19 +49,12 @@ void Game::changeState(GameState* newState){
 
     if (currentState != nullptr){
 
-        printf("about to delete current state\n");
-
         delete currentState;
-
-        printf("deleted state\n");
-
 
         currentState = nullptr;
 
     }
 
     currentState = newState;
-
-    printf("swapped\n");
 
 }

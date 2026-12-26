@@ -9,8 +9,6 @@ struct Game{
     
     GameState* currentState;
 
-    void startGame();
-
     void runGame();
 
     void changeState(GameState* newState);

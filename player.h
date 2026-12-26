@@ -13,10 +13,7 @@ struct Player {
 
     void updatePlayer(float deltaTime);
 
-
-
     Player();
-
 
 };
 

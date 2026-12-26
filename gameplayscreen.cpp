@@ -15,6 +15,9 @@
 
 #include <iostream>
 
+#include "endingscreen.h"
+struct EndingScreen;
+
 struct Game;
 
 
@@ -41,18 +44,10 @@ GamePlayScreen::GamePlayScreen(){
 
     needToReset = false;
 
-
-    //add objects
-    //player;
-
-    //ball;
-
-    std::cout << "ran constructor" << std::endl;
-
+  
     //create blocks
     for (int i = 0; i < Constants::numBlocks; i++) {
 
-        std::cout << "made a block" << std::endl;
 
         blockItems[i] = {{ 60.0f +(Constants::blockHorizontalOffset * (i % 8) ), ( 60.0f + (Constants::blockVerticalOffset * (i / 8))), Constants::blockWidth, Constants::blockHeight}, 1, GRAY };
 
@@ -87,18 +82,9 @@ GamePlayScreen::GamePlayScreen(Game *parent){
 
     needToReset = false;
 
-
-    //add objects
-    //player;
-
-    //ball;
-
-    std::cout << "ran constructor" << std::endl;
-
     //create blocks
     for (int i = 0; i < Constants::numBlocks; i++) {
 
-        std::cout << "made a block" << std::endl;
 
         blockItems[i] = {{ 60.0f +(Constants::blockHorizontalOffset * (i % 8) ), ( 60.0f + (Constants::blockVerticalOffset * (i / 8))), Constants::blockWidth, Constants::blockHeight}, 1, GRAY };
 
@@ -160,6 +146,12 @@ void GamePlayScreen::update(){
 
 
     //change state if there are no more blocks
+    if (numBlocksDestroyed >= Constants::numBlocks) {
+
+        gameParent -> changeState(new struct EndingScreen(gameParent, score, highScore));
+
+        return;
+    }
 
 }
 
@@ -242,8 +234,6 @@ void GamePlayScreen::drawCountdown(){
 
 void GamePlayScreen::resetGameAfterLife(){
 
-    std::cout << "resetting game after life" << std::endl;
-
     needToReset = false;
 
 
@@ -262,7 +252,9 @@ void GamePlayScreen::resetGameAfterLife(){
         // Game over logic
         gameOver = true;
 
-        //currentScreen = SCREEN_END;
+        gameParent -> changeState(new struct EndingScreen(gameParent, score, highScore));
+
+        return;
     }
 
     // Reset player position

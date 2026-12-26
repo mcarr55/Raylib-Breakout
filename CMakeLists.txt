@@ -31,6 +31,7 @@ add_executable(${PROJECT_NAME}
   gamestate.cpp
   game.cpp
   gameplayscreen.cpp
+  endingscreen.cpp
 )
 
 #set(raylib_VERBOSE 1)
