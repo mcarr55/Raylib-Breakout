@@ -3,13 +3,22 @@
 
 #include "raylib.h"
 
-typedef enum ScreenState : int;
+//typedef enum ScreenState : int;
 
-typedef struct Player {
+struct Player {
+
     Vector2 position;
-    float speed;
-} Player;
 
-void updatePlayer(Player* player, float deltaTime);
+    float speed;
+
+    void updatePlayer(float deltaTime);
+
+
+
+    Player();
+
+
+};
+
 
 #endif

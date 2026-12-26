@@ -28,6 +28,7 @@ typedef enum ScreenState : int { SCREEN_TEST, SCREEN_TITLE, SCREEN_GAMEPLAY, SCR
 // Module Functions Declaration
 //----------------------------------------------------------------------------------
 
+/*
 void resetGameAfterLife(Player* player, Ball* ball);
 
 
@@ -48,6 +49,9 @@ void drawTitle(GameInfo* gameInfo);
 void drawGame(GameInfo* gameInfo, Player* player, Ball* ball, Block* blocks);
 
 void drawEnd(GameInfo* gameInfo);
+
+*/
+
 
 
 int main(){
@@ -71,8 +75,12 @@ int main(){
 
     printf("Done\n");
 
+
     std::_Exit(0);
 
+
+
+    /*
     GameInfo gameInfo = {0};
     gameInfo.score = 0;
     gameInfo.highScore = 0;
@@ -88,25 +96,29 @@ int main(){
     gameInfo.accumulator = 0;
 
     gameInfo.needToReset = false;
+    */
 
-    Player player = { 0 };
-    player.position = (Vector2){ 400, 400 };
-    player.speed = Constants::playerHorSpeed;
+    //Player player = { 0 };
+    //player.position = (Vector2){ 400, 400 };
+    //player.speed = Constants::playerHorSpeed;
 
-    Ball ball = { 0 };
-    ball.position = (Vector2){ 400, 300 };
-    ball.x_speed = 300;
-    ball.y_speed = -300;
-    ball.radius = 10.0f;
+    //Ball ball = { 0 };
+    //ball.position = (Vector2){ 400, 300 };
+    //ball.x_speed = 300;
+    //ball.y_speed = -300;
+    //ball.radius = 10.0f;
 
 
     //8 block per row, with 4 row = 32 blocks
+    
+    /*
     Block blockItems[Constants::numBlocks];
 
     for (int i = 0; i < Constants::numBlocks; i++) {
         blockItems[i] = {{ 60.0f +(Constants::blockHorizontalOffset * (i % 8) ), ( 60.0f + (Constants::blockVerticalOffset * (i / 8))), Constants::blockWidth, Constants::blockHeight}, 1, GRAY };
         blockItems[i].blocking = 1;     
     }
+    */
 
     /*
 
@@ -121,6 +133,8 @@ int main(){
     */
 
 }
+
+/*
 
 
 
@@ -262,6 +276,12 @@ void updateTitle(GameInfo *gameInfo){
 
 }
 
+*/
+
+
+
+
+/*
 
 
 void updateGame(GameInfo* gameInfo, Player* player, Ball* ball, Block* blocks){
@@ -318,6 +338,8 @@ void updateGame(GameInfo* gameInfo, Player* player, Ball* ball, Block* blocks){
 
 }
 
+*/
+
 
 void updateEnd(GameInfo* gameInfo){
 
@@ -346,7 +368,7 @@ void drawTitle(GameInfo *gameInfo){
 }
 
 
-
+/*
 
 void drawGame(GameInfo* gameInfo, Player* player, Ball* ball, Block* blocks){
 
@@ -427,3 +449,5 @@ void drawEnd(GameInfo* gameInfo){
     EndDrawing();
 
 }
+
+*/

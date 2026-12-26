@@ -1,22 +1,35 @@
 #include "player.h"
 #include "raylib.h"
 
-void updatePlayer(Player* player, float deltaTime){
 
-            if (IsKeyDown(KEY_LEFT)) {
-                player->position.x -= player->speed * deltaTime;
-            }
+Player::Player(){
 
-            if (IsKeyDown(KEY_RIGHT)) {
-                player->position.x += player->speed * deltaTime;
-            }
+    position = (Vector2){ 400, 400 };
 
-            //prevent them from corossing sreeen border
-            if (player->position.x - 52.5f < 0.0f) {
-                player->position.x = 52.5f; 
-            }
+    speed = 350.0f; 
+}
 
-            if (player->position.x + 52.5f > 800.0f) {
-                player->position.x = 800.0f - 52.5f;
-            }
+void Player::updatePlayer(float deltaTime){
+
+    if (IsKeyDown(KEY_LEFT)) {
+
+        position.x -= speed * deltaTime;
+    
+    }
+
+    if (IsKeyDown(KEY_RIGHT)) {
+
+        position.x += speed * deltaTime;
+    }
+
+    //prevent them from corossing sreeen border
+    if (position.x - 52.5f < 0.0f) {
+
+        position.x = 52.5f; 
+    }
+
+    if (position.x + 52.5f > 800.0f) {
+
+        position.x = 800.0f - 52.5f;
+    }
 }

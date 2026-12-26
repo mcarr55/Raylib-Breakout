@@ -6,15 +6,31 @@
 
 #include "raylib.h"
 
+
+#include "gameplayscreen.h"
+#include "gamestate.h"
+
 #include <cmath>
 
+Ball::Ball(){
+
+    position = (Vector2){ 400, 300 };
+    
+    x_speed = 300;
+
+    y_speed = -300;
+
+    radius = 10.0f;
+
+}
 
 
-void updateBall(GameInfo* gameInfo, Ball* ball, float deltaTime, Block* blocks, Player* player){
+
+void Ball::updateBall(GamePlayScreen* gamePlayScreen, float deltaTime, Block* blocks, Player* player){
 
     //move ball
-    ball->position.x += ball->x_speed * deltaTime;
-    ball->position.y += ball->y_speed * deltaTime;
+    position.x += x_speed * deltaTime;
+    position.y += y_speed * deltaTime;
 
     // collision with blocks
     for (int i = 0; i < Constants::numBlocks; i++) {
@@ -27,27 +43,27 @@ void updateBall(GameInfo* gameInfo, Ball* ball, float deltaTime, Block* blocks, 
         float blockBottom = blockTop + Constants::blockHeight;
 
         // Check AABB vs Circle Overlap
-        if (ball->position.x + ball->radius >= blockLeft && 
-            ball->position.x - ball->radius <= blockRight &&
-            ball->position.y + ball->radius >= blockTop && 
-            ball->position.y - ball->radius <= blockBottom) {
+        if (position.x + radius >= blockLeft && 
+            position.x - radius <= blockRight &&
+            position.y + radius >= blockTop && 
+            position.y - radius <= blockBottom) {
 
             blocks[i].blocking = 0;
 
-            (gameInfo -> numBlocksDestroyed)++;
+            (gamePlayScreen->numBlocksDestroyed)++;
 
-            gameInfo -> comboCounter++;
+            gamePlayScreen->comboCounter++;
 
-            gameInfo -> score += 1000*(gameInfo -> comboCounter) + 1;
-            if ((gameInfo -> score) > (gameInfo -> highScore)) {
-                gameInfo -> highScore = gameInfo -> score;
+            gamePlayScreen->score += 1000*(gamePlayScreen->comboCounter) + 1;
+            if ((gamePlayScreen->score) > (gamePlayScreen->highScore)) {
+                gamePlayScreen->highScore = gamePlayScreen->score;
             }
 
             // calculate overlap depths on both axes
-            float overlapLeft = (ball->position.x + ball->radius) - blockLeft;
-            float overlapRight = blockRight - (ball->position.x - ball->radius);
-            float overlapTop = (ball->position.y + ball->radius) - blockTop;
-            float overlapBottom = blockBottom - (ball->position.y - ball->radius);
+            float overlapLeft = (position.x + radius) - blockLeft;
+            float overlapRight = blockRight - (position.x - radius);
+            float overlapTop = (position.y + radius) - blockTop;
+            float overlapBottom = blockBottom - (position.y - radius);
 
             float minOverlapX = (overlapLeft < overlapRight) ? overlapLeft : overlapRight;
             float minOverlapY = (overlapTop < overlapBottom) ? overlapTop : overlapBottom;
@@ -56,23 +72,23 @@ void updateBall(GameInfo* gameInfo, Ball* ball, float deltaTime, Block* blocks, 
             if (minOverlapY < minOverlapX) {
                 if (overlapTop < overlapBottom) {
                     // Hit top face -> Force up, snap position outside
-                    ball->y_speed = -abs(ball->y_speed);
-                    ball->position.y = blockTop - ball->radius;
+                    y_speed = -abs(y_speed);
+                    position.y = blockTop - radius;
                 } else {
                     // Hit bottom face -> Force down, snap position outside
-                    ball->y_speed = abs(ball->y_speed);
-                    ball->position.y = blockBottom + ball->radius;
+                    y_speed = abs(y_speed);
+                    position.y = blockBottom + radius;
                 }
                 } else {
                 if (overlapLeft < overlapRight) {
                     // Hit left face -> Force left
-                    ball->x_speed = -abs(ball->x_speed);
-                    ball->position.x = blockLeft - ball->radius;
+                    x_speed = -abs(x_speed);
+                    position.x = blockLeft - radius;
                     } else {
 
                     // hit right face -> Force right
-                    ball->x_speed = abs(ball->x_speed);
-                    ball->position.x = blockRight + ball->radius;
+                    x_speed = abs(x_speed);
+                    position.x = blockRight + radius;
                 }
             }
             break;
@@ -85,51 +101,51 @@ void updateBall(GameInfo* gameInfo, Ball* ball, float deltaTime, Block* blocks, 
     float paddleTop = player->position.y - 15.0f;
     float paddleBottom = player->position.y + 15.0f;
 
-    if (ball->position.x + ball->radius >= paddleLeft && 
-        ball->position.x - ball->radius <= paddleRight &&
-        ball->position.y + ball->radius >= paddleTop && 
-        ball->position.y - ball->radius <= paddleBottom) {
+    if (position.x + radius >= paddleLeft && 
+        position.x - radius <= paddleRight &&
+        position.y + radius >= paddleTop && 
+        position.y - radius <= paddleBottom) {
 
         // snap the ball directly on top of the paddle surface to break sticky cycles
-        ball->position.y = paddleTop - ball->radius;
+        position.y = paddleTop - radius;
 
         // calculate relative hit position (-1.0 to 1.0)
-        float relativeHit = (ball->position.x - player->position.x) / 52.5f;
+        float relativeHit = (position.x - player->position.x) / 52.5f;
         float bounceAngle = relativeHit * 75.0f;
 
-        ball->x_speed = 350.0f * sin(bounceAngle * (PI / 180.0f));
+        x_speed = 350.0f * sin(bounceAngle * (PI / 180.0f));
 
         // force y_speed negative so it always travels upwards (-Y)
-        ball->y_speed = -abs(350.0f * cos(bounceAngle * (PI / 180.0f)));
+        y_speed = -abs(350.0f * cos(bounceAngle * (PI / 180.0f)));
 
-        if (abs(ball-> y_speed) < 200.0f) {
-            ball->y_speed = -200.0f;
+        if (abs(y_speed) < 200.0f) {
+            y_speed = -200.0f;
         }
 
-        gameInfo -> comboCounter = 0;
+        gamePlayScreen->comboCounter = 0;
 
     }
 
     //screen edge collision
-    if (ball->position.x - ball->radius <= 0) {
-                ball->x_speed = abs(ball->x_speed);
-                ball->position.x = ball->radius;
+    if (position.x - radius <= 0) {
+                x_speed = abs(x_speed);
+                position.x = radius;
     }   
 
-    else if (ball->position.x + ball->radius >= 800) {
-                ball->x_speed = -abs(ball->x_speed);
-                ball->position.x = 800 - ball->radius;
+    else if (position.x + radius >= 800) {
+                x_speed = -abs(x_speed);
+                position.x = 800 - radius;
     }
 
-    if (ball->position.y - ball->radius <= 0) {
-                ball->y_speed = abs(ball->y_speed);
-                ball->position.y = ball->radius;
+    if (position.y - radius <= 0) {
+                y_speed = abs(y_speed);
+                position.y = radius;
     }
 
     //falling off the bottom edge
-    else if (ball->position.y + ball->radius >= 450) {
+    else if (position.y + radius >= 450) {
 
-        gameInfo -> needToReset = true;
+        gamePlayScreen -> needToReset = true;
 
         //resetGameAfterLife(player, ball);
                 

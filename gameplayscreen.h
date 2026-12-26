@@ -3,6 +3,10 @@
 
 #include "gamestate.h"
 
+#include "player.h"
+#include "ball.h"
+#include "block.h"
+
 struct GamePlayScreen : GameState{
 
     using GameState::GameState;
@@ -33,8 +37,20 @@ struct GamePlayScreen : GameState{
 
     bool needToReset;
 
-    void updatePlayer();
-    void updateBall();
+    //add objects
+
+    Player player;
+    
+    Ball ball;
+
+    Block blockItems[32];
+
+
+
+    
+
+    //void updatePlayer();
+    //void updateBall();
     void resetGameAfterLife();
 
     void resetGame();
@@ -42,6 +58,15 @@ struct GamePlayScreen : GameState{
     void update();
     void draw();
     void changeState();
+
+
+
+    void drawCountdown();
+
+
+    GamePlayScreen();
+    
+    GamePlayScreen(Game *parent);
 };
 
 #endif
